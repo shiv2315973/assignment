@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Image Gallery</title>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f8f9fa;
+      margin: 0;
+      padding: 2rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    /* Tablet */
+    @media (max-width: 991px) {
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 767px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.1);
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .card:hover .overlay {
+      opacity: 1;
+    }
+
+    .caption {
+      text-align: center;
+      margin-top: 8px;
+      font-size: 0.95rem;
+      color: #333;
+    }
+
+    /* Modal (Optional) */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+
+    .modal:target {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 2rem;
+      text-decoration: none;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+<body>
+  <h1 style="text-align:center;">MY NEW AND RESPONSIVE GALLERY</h1>
+  <div class="gallery">
+    <a href="#img1">
+      <div class="card">
+        <img src="https://picsum.photos/id/1015/600/400" alt="Nature 01">
+        <div class="overlay">View Image</div>
+      </div>
+    </a>
+    <p class="caption">Nature 01</p>
+
+    <!-- Card 2 -->
+    <a href="#img2">
+      <div class="card">
+        <img src="https://picsum.photos/id/1025/600/400" alt="Nature 02">
+        <div class="overlay">View Image</div>
+      </div>
+    </a>
+    <p class="caption">Nature 02</p>
+
+    <!-- Card 3 -->
+    <a href="#img3">
+      <div class="card">
+        <img src="https://picsum.photos/id/1035/600/400" alt="Nature 03">
+        <div class="overlay">View Image</div>
+      </div>
+    </a>
+    <p class="caption">Nature 03</p>
+
+    <!-- Card 4 -->
+    <a href="#img4">
+      <div class="card">
+        <img src="https://picsum.photos/id/1045/600/400" alt="Nature 04">
+        <div class="overlay">View Image</div>
+      </div>
+    </a>
+    <p class="caption">Nature 04</p>
+
+    <!-- Card 5 -->
+    <a href="#img5">
+      <div class="card">
+        <img src="https://picsum.photos/id/1055/600/400" alt="Nature 05">
+        <div class="overlay">View Image</div>
+      </div>
+    </a>
+    <p class="caption">Nature 05</p>
+
+    <!-- Card 6 -->
+    <a href="#img6">
+      <div class="card">
+        <img src="https://picsum.photos/id/1065/600/400" alt="Nature 06">
+        <div class="overlay">View Image</div>
+      </div>
+    </a>
+    <p class="caption">Nature 06</p>
+
+    <!-- Card 7 -->
+    <a href="#img7">
+      <div class="card">
+        <img src="https://picsum.photos/id/1075/600/400" alt="Nature 07">
+        <div class="overlay">View Image</div>
+      </div>
+    </a>
+    <p class="caption">Nature 07</p>
+
+    
+  </div>
+
+  <!-- Modals -->
+  <div id="img1" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="https://picsum.photos/id/1015/1200/800" alt="Nature 01">
+  </div>
+  <div id="img2" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="https://picsum.photos/id/1025/1200/800" alt="Nature 02">
+  </div>
+  <div id="img3" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="https://picsum.photos/id/1035/1200/800" alt="Nature 03">
+  </div>
+  <div id="img4" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="https://picsum.photos/id/1045/1200/800" alt="Nature 04">
+  </div>
+  <div id="img5" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="https://picsum.photos/id/1055/1200/800" alt="Nature 05">
+  </div>
+  <div id="img6" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="https://picsum.photos/id/1065/1200/800" alt="Nature 06">
+  </div>
+  <div id="img7" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="https://picsum.photos/id/1075/1200/800" alt="Nature 07">
+  </div>
+  <div id="img8" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="https://picsum.photos/id/1085/1200/800" alt="Nature 08">
+  </div>
+  <div id="img9" class="modal">
+    <a href="#" class="close">&times;</a>
+    <img src="https://picsum.photos/id/1095/1200/800" alt="Nature 09">
+  </div>
+</body>
+</html>
